@@ -69,7 +69,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--black);z-index:21}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px}
 .mark{font-family:"Cormorant Garamond",serif;font-size:27px;letter-spacing:.32em;text-decoration:none;white-space:nowrap;color:var(--ivory)}
-header nav{display:flex;gap:34px;font:500 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+header nav{display:flex;gap:26px;white-space:nowrap;font:500 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 header nav a{text-decoration:none;color:var(--mute)}
 header nav a:hover{color:var(--ivory)}
 header .btn{min-height:46px;padding:0 24px;font-size:12px;background:transparent;color:var(--ivory);border-color:var(--gold)}
@@ -142,6 +142,7 @@ footer{background:var(--black);color:var(--mute);font-size:14px;padding:44px max
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 footer .mark{font-size:22px}
 .bar{display:none}
+@media(max-width:1180px){header nav{display:none}}
 @media(max-width:1020px){
  header nav{display:none}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -178,7 +179,7 @@ footer .mark{font-size:22px}
 <body>
 <header><div class="wrap">
  <a class="mark" href="#top">ALPENMÄDEL</a>
- <nav aria-label="Hauptnavigation"><a href="#brautdirndl">Brautdirndl</a><a href="#braeutigam">Bräutigam</a><a href="#dirndl">Dirndl</a><a href="#atelier">Atelier</a><a href="#kontakt">Kontakt</a></nav>
+ <nav aria-label="Hauptnavigation"><a href="#brautdirndl">Brautdirndl</a><a href="#braeutigam">Bräutigam</a><a href="#dirndl">Dirndl</a><a href="winter-collection.html">Winter Collection</a><a href="#atelier">Atelier</a><a href="#kontakt">Kontakt</a></nav>
  <a class="btn" href="https://wa.me/491774368860">Termin anfragen</a>
 </div></header>
 
@@ -355,6 +356,17 @@ footer .mark{font-size:22px}
   <img src="img/dirndl-salbei-liegend.jpg" alt="Dirndl in Salbei mit Satinschleife" loading="lazy">
   <img src="img/dirndl-samt-rot.jpg" alt="Dirndl mit Mieder aus rotem Samt" loading="lazy">
   <img src="img/dirndl-creme-jacquard.jpg" alt="Dirndl in Creme mit Jacquardmuster" loading="lazy">
+ </div>
+</div></section>
+
+<section class="band" style="background:var(--black2)" id="winter"><div class="wrap split">
+ <div class="ph" style="aspect-ratio:1/1"><img src="img/winter/gams.jpg" alt="Frau im schwarzen Gams-Sweatshirt an einer Hüttenbar in den Bergen" loading="lazy"></div>
+ <div>
+  <p class="over">Neu · Alpine Winter Collection</p>
+  <h2>Alpiner Lifestyle, <em>jenseits der Tracht</em></h2>
+  <p class="lead" style="margin-top:26px">Immer öfter fragt ihr uns nach Stücken, die das Alpenmädel-Gefühl in den Alltag tragen. Darum gibt es jetzt unsere feine Kollektion alpiner Fashion Pieces, inspiriert von unserer Zeit in Kitzbühel.</p>
+  <p class="muted">Sieben Motive für Après-Ski, Hüttenabende und Weihnachten. Sweatshirts aus Bio-Baumwolle, 69,90 € inklusive Versand.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:26px;align-items:center;margin-top:30px"><a class="btn" href="winter-collection.html">Zur Kollektion</a><a class="textlink" href="https://tally.so/r/RW5E0j">Direkt bestellen →</a></div>
  </div>
 </div></section>
 
