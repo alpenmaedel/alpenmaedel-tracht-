@@ -173,6 +173,16 @@ footer .mark{font-size:22px}
  .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(15,14,13,1) 60%,rgba(15,14,13,0))}
  .bar .btn{display:flex;width:100%}
 }
+
+.mnav{display:none}
+.mnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 0;font:500 12px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory)}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary i{display:block;width:22px;height:1px;background:var(--gold);box-shadow:0 7px 0 var(--gold),0 -7px 0 var(--gold);transition:.2s}
+.mnav[open] summary i{box-shadow:none}
+.mnav .panel{position:fixed;left:0;right:0;top:var(--hh,64px);max-height:calc(100svh - var(--hh,64px));overflow:auto;background:rgba(15,14,13,.98);border-bottom:1px solid rgba(184,149,90,.25);padding:8px max(6vw,20px) 30px;display:flex;flex-direction:column;z-index:40}
+.mnav .panel a{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.1;color:var(--ivory);text-decoration:none;padding:15px 0;border-bottom:1px solid rgba(184,149,90,.15)}
+.mnav .panel a:last-child{border-bottom:0;margin-top:20px;font:500 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:18px;background:var(--gold);color:var(--black)}
+@media(max-width:1180px){.mnav{display:block}}
 </style>
 
 </head>
@@ -181,6 +191,7 @@ footer .mark{font-size:22px}
  <a class="mark" href="#top">ALPENMÄDEL</a>
  <nav aria-label="Hauptnavigation"><a href="#brautdirndl">Brautdirndl</a><a href="#braeutigam">Bräutigam</a><a href="#dirndl">Dirndl</a><a href="winter-collection.html">Winter Collection</a><a href="#atelier">Atelier</a><a href="#kontakt">Kontakt</a></nav>
  <a class="btn" href="https://wa.me/491774368860">Termin anfragen</a>
+ <details class="mnav"><summary aria-label="Menü öffnen">Menü <i></i></summary><div class="panel"><a href="#brautdirndl">Brautdirndl</a><a href="#braeutigam">Bräutigam</a><a href="#dirndl">Dirndl</a><a href="winter-collection.html">Winter Collection</a><a href="#atelier">Atelier</a><a href="#kontakt">Kontakt</a><a href="https://wa.me/491774368860">Termin per WhatsApp</a></div></details>
 </div></header>
 
 <main id="top">
@@ -448,5 +459,11 @@ footer .mark{font-size:22px}
 
 <div class="bar"><a class="btn" href="https://wa.me/491774368860">Beratung anfragen</a></div>
 
+<script>
+(function(){var d=document.querySelector('.mnav');if(!d)return;var h=document.querySelector('header');
+function s(){document.documentElement.style.setProperty('--hh',h.getBoundingClientRect().bottom+'px')}
+d.addEventListener('toggle',s);window.addEventListener('resize',s);
+d.querySelectorAll('.panel a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open')})});})();
+</script>
 </body>
 </html>

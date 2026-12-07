@@ -190,6 +190,16 @@ footer .mark{font-size:22px}
 @media(max-width:1180px){header nav{display:none}}
 @media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.whero{grid-template-columns:minmax(0,1fr);min-height:0}.whero .ph{aspect-ratio:1/1}.grid{grid-template-columns:minmax(0,1fr)}}
+
+.mnav{display:none}
+.mnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 0;font:500 12px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory)}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary i{display:block;width:22px;height:1px;background:var(--gold);box-shadow:0 7px 0 var(--gold),0 -7px 0 var(--gold);transition:.2s}
+.mnav[open] summary i{box-shadow:none}
+.mnav .panel{position:fixed;left:0;right:0;top:var(--hh,64px);max-height:calc(100svh - var(--hh,64px));overflow:auto;background:rgba(15,14,13,.98);border-bottom:1px solid rgba(184,149,90,.25);padding:8px max(6vw,20px) 30px;display:flex;flex-direction:column;z-index:40}
+.mnav .panel a{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.1;color:var(--ivory);text-decoration:none;padding:15px 0;border-bottom:1px solid rgba(184,149,90,.15)}
+.mnav .panel a:last-child{border-bottom:0;margin-top:20px;font:500 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:18px;background:var(--gold);color:var(--black)}
+@media(max-width:1180px){.mnav{display:block}}
 </style>
 </head>
 <body>
@@ -197,6 +207,7 @@ footer .mark{font-size:22px}
  <a class="mark" href="index.html">ALPENMÄDEL</a>
  <nav aria-label="Hauptnavigation"><a href="index.html#brautdirndl">Brautdirndl</a><a href="index.html#braeutigam">Bräutigam</a><a href="index.html#dirndl">Dirndl</a><a href="winter-collection.html" style="color:var(--ivory)">Winter Collection</a><a href="index.html#kontakt">Kontakt</a></nav>
  <a class="btn" href="https://tally.so/r/RW5E0j">Jetzt bestellen</a>
+ <details class="mnav"><summary aria-label="Menü öffnen">Menü <i></i></summary><div class="panel"><a href="index.html#brautdirndl">Brautdirndl</a><a href="index.html#braeutigam">Bräutigam</a><a href="index.html#dirndl">Dirndl</a><a href="winter-collection.html#motive">Alle Motive</a><a href="index.html#kontakt">Kontakt</a><a href="https://tally.so/r/RW5E0j">Jetzt bestellen</a></div></details>
 </div></header>
 
 <main id="top">
@@ -278,5 +289,11 @@ footer .mark{font-size:22px}
 </div></footer>
 
 <div class="bar"><a class="btn" href="https://tally.so/r/RW5E0j">Jetzt bestellen · 69,90 €</a></div>
+<script>
+(function(){var d=document.querySelector('.mnav');if(!d)return;var h=document.querySelector('header');
+function s(){document.documentElement.style.setProperty('--hh',h.getBoundingClientRect().bottom+'px')}
+d.addEventListener('toggle',s);window.addEventListener('resize',s);
+d.querySelectorAll('.panel a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open')})});})();
+</script>
 </body>
 </html>
